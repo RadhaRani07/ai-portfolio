@@ -1,6 +1,6 @@
 # ==============================================================================
 # Render Blueprint Specification (render.yaml)
-# Deploy both backend API & frontend static client with a single click.
+# Production Full-Stack Deployment: Express Backend Web Service + Static Client
 # ==============================================================================
 
 services:
@@ -10,8 +10,9 @@ services:
     runtime: node
     plan: free
     region: oregon
-    buildCommand: npm --prefix server install
-    startCommand: npm --prefix server start
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
@@ -19,15 +20,17 @@ services:
       - key: HOST
         value: 0.0.0.0
       - key: GEMINI_API_KEY
-        sync: false # Set manually in Render Dashboard for security
+        sync: false # Set securely in Render Dashboard (never commit secret values)
       - key: CLIENT_URL
         value: '*'
 
   # 2. Frontend React + Vite Static Website
-  - type: static
+  - type: web
     name: ai-portfolio-client
-    buildCommand: npm --prefix client install && npm --prefix client run build
-    staticPublishPath: client/dist
+    runtime: static
+    rootDir: client
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
     envVars:
       - key: VITE_API_URL
         fromService:
