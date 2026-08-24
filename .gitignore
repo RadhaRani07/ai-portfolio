@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+package-lock.json.bak
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment Variables & Secrets (CRITICAL)
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.env
+*.env.local
+*.env.production
+*.env.development
+
+# Production Builds & Compiled Assets
+dist/
+dist-ssr/
+build/
+coverage/
+*.zip
+*.tar.gz
+*.log
+
+# Editor & Operating System Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Temporary Test Files & Artifacts
+scratch/
+test_extracted/
+temp_*/
+extract_*/
+standalone_test/
+standalone_output/
